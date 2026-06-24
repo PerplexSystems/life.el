@@ -1,0 +1,38 @@
+#+TITLE: LIFE - LFE Interactive Frontend for Emacs
+
+CIDER-like interactive development for LFE (Lisp Flavoured Erlang). A
+minor mode layered on ~lfe-mode~: a REPL, inline evaluation, LSP, and
+rich highlighting.
+
+* Requirements
+- Erlang/OTP, ~rebar3~ (with the ~rebar3_lfe~ plugin)
+- Emacs packages: ~lfe-mode~, ~eros~ (optionally ~lsp-mode~)
+
+* Install
+#+begin_src elisp
+(add-to-list 'load-path "/path/to/life.el")
+(require 'life) ;; loads every life-* module
+(add-hook 'lfe-mode-hook #'life-mode)
+(add-hook 'lfe-mode-hook #'life-theme-enable)
+#+end_src
+
+* Keys
+| C-c M-j | start the REPL (~rebar3 lfe repl~)        |
+| C-c e   | eval the form before point, result inline |
+| C-c C-r | eval the region                           |
+| C-c C-k | compile & load the current file           |
+| C-c C-z | jump to the REPL                          |
+
+* LSP
+Build [[https://github.com/mdbergmann/lfe-ls][lfe-ls]], then:
+#+begin_src elisp
+(setq life-lsp-server-path "/path/to/lfe-ls/_build/prod/bin/lfe-ls")
+(add-hook 'lfe-mode-hook #'lsp) ;; or #'eglot-ensure
+#+end_src
+
+#+begin_quote
+lfe-ls needs the workspace to be a git repository.
+#+end_quote
+
+* License
+This project respects your freedom. It is licensed under the GPLv3.
