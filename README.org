@@ -4,6 +4,8 @@ CIDER-like interactive development for LFE (Lisp Flavoured Erlang). A
 minor mode layered on ~lfe-mode~: a REPL, inline evaluation, LSP, and
 rich highlighting.
 
+[[file:images/screenshot.png]]
+
 * Requirements
 - Erlang/OTP, ~rebar3~ (with the ~rebar3_lfe~ plugin)
 - Emacs packages: ~lfe-mode~, ~eros~ (optionally ~lsp-mode~)
